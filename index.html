@@ -50,42 +50,36 @@
     #setNameBtn:hover { background: #4e8fe6; }
 
     select {
-        width: 100%;              /* Ocupa todo el ancho disponible */
-        padding: 8px;             /* Espaciado interno para que se vea cómodo */
-        font-size: 1rem;          /* Tamaño de fuente legible */
-        border: 2px solid #3498db;/* Borde con color */
-        border-radius: 5px;       /* Esquinas redondeadas */
-        background-color: #fff;   /* Fondo blanco */
-        box-sizing: border-box;   /* Incluye padding y borde en el cálculo del ancho */
+        width: 100%;             
+        padding: 8px;            
+        font-size: 1rem;          
+        border: 2px solid #3498db;
+        border-radius: 5px;       
+        background-color: #fff;  
+        box-sizing: border-box;  
     }
 
-
-    /* Opcional: efecto al pasar el mouse */
     select:hover {
         border-color: #2980b9;
     }
 
-    /* Opcional: estilo al estar enfocado */
     select:focus {
         outline: none;
         border-color: #2ecc71;
         box-shadow: 0 0 5px rgba(46, 204, 113, 0.7);
     }
 
-
-    /* Recuadro general del área de trabajo */
     #workspace {
         flex: 1;
         position: relative;
         background: #ecf0f1;
         overflow: hidden;
-        border: 3px solid #2c3e50;   /* Borde del recuadro */
-        border-radius: 10px;         /* Esquinas redondeadas */
-        box-shadow: 0 4px 10px rgba(0,0,0,0.2); /* Sombra elegante */
-        margin: 15px;                /* Separación respecto a la paleta */
+        border: 3px solid #2c3e50;  
+        border-radius: 10px;         
+        box-shadow: 0 4px 10px rgba(0,0,0,0.2); 
+        margin: 15px;               
     }
 
-    /* Opcional: título dentro del recuadro */
     #workspaceTitle {
         text-align: center;
         font-size: 1.5rem;
@@ -94,8 +88,6 @@
         color: #2c3e50;
     }
 
-
-    /* Responsividad con media queries */
     @media (max-width: 992px) {
         section {
             padding: 15px;
@@ -122,32 +114,28 @@
         }
     }
 
-    /* Estilo general para input de texto */
     input[type="text"] {
-        width: 100%;               /* Ocupa todo el ancho del contenedor */
-        padding: 10px;             /* Espaciado interno */
-        font-size: 1rem;           /* Tamaño de fuente legible */
-        border: 2px solid #3498db; /* Borde azul */
-        border-radius: 5px;        /* Esquinas redondeadas */
-        background-color: #fff;    /* Fondo blanco */
-        box-sizing: border-box;    /* Incluye padding y borde en el ancho */
-        transition: all 0.3s ease; /* Animación suave al interactuar */
+        width: 100%;           
+        padding: 10px;        
+        font-size: 1rem;         
+        border: 2px solid #3498db; 
+        border-radius: 5px;    
+        background-color: #fff; 
+        box-sizing: border-box; 
+        transition: all 0.3s ease;
         margin-top: 15px;
     }
 
-    /* Efecto al pasar el mouse */
     input[type="text"]:hover {
     border-color: #2980b9;
     }
 
-    /* Efecto al estar enfocado */
     input[type="text"]:focus {
     outline: none;
-    border-color: #2ecc71;     /* Verde al enfocar */
+    border-color: #2ecc71; 
     box-shadow: 0 0 6px rgba(46, 204, 113, 0.7);
     }
 
-    /* Responsividad con media queries */
     @media (max-width: 600px) {
     input[type="text"] {
         font-size: 0.9rem;
@@ -236,7 +224,6 @@
     const diagramNameInput = document.getElementById("diagramName");
     const workspaceTitle = document.getElementById("workspaceTitle");
 
-    // Asignar nombre al diagrama
     setNameBtn.addEventListener("click", () => {
         const name = diagramNameInput.value.trim();
         if (name !== "") {
@@ -285,7 +272,6 @@
 
         workspace.appendChild(el);
 
-        // Arrastrar
         el.onmousedown = function(e) {
         let offsetX = e.offsetX;
         let offsetY = e.offsetY;
@@ -302,7 +288,6 @@
         document.addEventListener("mouseup", soltar);
         };
 
-        // Editar texto con doble clic
         el.ondblclick = function() {
         const nuevoTexto = prompt("Ingrese nuevo texto:", type === "actor" ? "Actor" : el.textContent);
         if (nuevoTexto !== null && nuevoTexto.trim() !== "") {
@@ -314,7 +299,6 @@
         }
         };
 
-        // Seleccionar para conectar
         el.onclick = function() {
         if (!selectedElement) {
             selectedElement = el;
@@ -329,7 +313,6 @@
         }
         };
 
-        // Eliminar con clic derecho
         el.oncontextmenu = function(e) {
         e.preventDefault();
         eliminarElemento(el);
@@ -337,7 +320,6 @@
     }
 
     function eliminarElemento(el) {
-        // Eliminar conexiones asociadas
         connections = connections.filter(conn => {
         if (conn.el1 === el || conn.el2 === el) {
             conn.line.remove();
@@ -345,11 +327,10 @@
         }
         return true;
         });
-        // Eliminar el objeto
+
         el.remove();
     }
 
-    // También permitir eliminar con tecla Supr/Delete
     document.addEventListener("keydown", function(e) {
         if (e.key === "Delete" && selectedElement) {
         eliminarElemento(selectedElement);
@@ -365,7 +346,6 @@
   let labelText = "";
 
   if (lineStyleSelect.value === "solidNoArrow") {
-    // Línea sólida sin punta
   } else if (lineStyleSelect.value === "solidArrow") {
     line.setAttribute("marker-end", "url(#arrow)");
   } else if (lineStyleSelect.value === "dashedInclude") {
@@ -382,7 +362,6 @@
   const conn = { line, el1, el2, label: null };
   connections.push(conn);
 
-  // Si hay etiqueta, crear texto SVG
   if (labelText) {
     const text = document.createElementNS("http://www.w3.org/2000/svg", "text");
     text.setAttribute("fill", "black");
@@ -392,10 +371,8 @@
     conn.label = text;
   }
 
-  // Colocar la línea y la etiqueta inmediatamente
   actualizarLineas();
 
-  // Permitir eliminar línea con clic derecho
   line.oncontextmenu = function(e) {
     e.preventDefault();
     eliminarLinea(conn);
@@ -431,7 +408,6 @@
       conn.line.setAttribute("x2", x2);
       conn.line.setAttribute("y2", y2);
 
-      // Colocar etiqueta en el medio de la línea
       if (conn.label) {
         const midX = (x1 + x2) / 2;
         const midY = (y1 + y2) / 2;
@@ -447,7 +423,6 @@
     connections = connections.filter(c => c !== conn);
   }
 
-  // Exportar a PDF
   document.getElementById("downloadPdfBtn").addEventListener("click", () => {
     html2canvas(workspace).then(canvas => {
       const { jsPDF } = window.jspdf;
@@ -458,24 +433,19 @@
     });
   });
 
-  // Función para limpiar el área de trabajo
   function limpiarWorkspace() {
-    // Eliminar todos los objetos (actores y objetivos)
     const elementos = workspace.querySelectorAll(".actor, .objetivo");
     elementos.forEach(el => el.remove());
 
-    // Eliminar todas las líneas y etiquetas
     connections.forEach(conn => {
       conn.line.remove();
       if (conn.label) conn.label.remove();
     });
 
-    // Vaciar el arreglo de conexiones
     connections = [];
     selectedElement = null;
   }
 
-  // Asociar la función al botón
   document.getElementById("clearBtn").addEventListener("click", limpiarWorkspace);
 
 
